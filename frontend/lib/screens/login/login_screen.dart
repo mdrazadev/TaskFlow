@@ -9,13 +9,14 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<LoginProvider>(context);
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(12),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              SizedBox(height: size.height * 0.1),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -27,7 +28,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 10),
+              SizedBox(height: size.height * 0.1),
               Text(
                 "Welcome Back!",
                 style: Theme.of(
@@ -35,43 +36,36 @@ class LoginScreen extends StatelessWidget {
                 ).textTheme.titleLarge!.copyWith(fontSize: 25),
               ),
               Text("Log in to continue to your account."),
-              SizedBox(height: 20),
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextFormField(
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        contentPadding: EdgeInsets.all(8),
-                        labelText: "Email",
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    TextFormField(
-                      obscureText: provider.isPasswordHidden,
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        contentPadding: EdgeInsets.all(8),
-                        labelText: "Password",
-                        suffixIcon: IconButton(
-                          onPressed: provider.togglePassVisibility,
-                          icon: Icon(
-                            provider.isPasswordHidden
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+              SizedBox(height: size.height * 0.03),
+              TextFormField(
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  contentPadding: EdgeInsets.all(8),
+                  labelText: "Email",
                 ),
               ),
               SizedBox(height: 20),
+              TextFormField(
+                obscureText: provider.isPasswordHidden,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  contentPadding: EdgeInsets.all(8),
+                  labelText: "Password",
+                  suffixIcon: IconButton(
+                    onPressed: provider.togglePassVisibility,
+                    icon: Icon(
+                      provider.isPasswordHidden
+                          ? Icons.visibility
+                          : Icons.visibility_off,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: size.height * 0.1),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
